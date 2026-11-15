@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemeinsam hören · iboxli</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#061820;color:#E2F1F3;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  .card{max-width:360px;width:calc(100% - 40px);background:#112A35;border-radius:24px;padding:28px 24px;text-align:center}
+  h1{font-size:22px;margin:0 0 6px}
+  p{color:#B3CDD3;font-size:15px;line-height:1.5;margin:8px 0}
+  .code{font-size:40px;font-weight:600;letter-spacing:6px;color:#2EE6A8;margin:14px 0}
+  a.btn{display:block;margin-top:18px;padding:14px;border-radius:28px;background:#2EE6A8;color:#003828;
+        text-decoration:none;font-weight:600;font-size:16px}
+  .small{font-size:13px;color:#8FAAB1;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Gemeinsam hören</h1>
+  <p>Du wurdest eingeladen, auf <b>iboxli</b> mitzuhören.</p>
+  <div class="code" id="code">––––––</div>
+  <a class="btn" id="open" href="#">In iboxli öffnen</a>
+  <p class="small">Öffnet sich die App nicht? In iboxli ⋮ › <b>Gemeinsam</b> tippen und den Code eingeben.</p>
+</div>
+<script>
+  // Code aus ?c=123456 lesen (nur Ziffern)
+  var c = (new URLSearchParams(location.search).get('c') || '').replace(/\D/g, '').slice(0, 6);
+  if (c.length === 6) document.getElementById('code').textContent = c.slice(0, 3) + ' ' + c.slice(3);
+  // Android: App direkt öffnen; sonst bleibt die Seite mit dem Code
+  var intent = 'intent://join?c=' + c + '#Intent;scheme=iboxli;package=com.iboxli.app;end';
+  document.getElementById('open').href = /Android/i.test(navigator.userAgent) ? intent : 'iboxli://join?c=' + c;
+</script>
+</body>
+</html>
